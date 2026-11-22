@@ -1,16 +1,66 @@
 <!DOCTYPE html>
-<html lang="tl">
+<html lang="en">
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>STUDENT PROFILE</title>
+    <link rel="stylesheet" href="styles.css">
+    <title>Student Profile</title>
   </head>
+
   <body>
     <h1>STUDENT PROFILE</h1>
-    
-    <p>di bitaw needed ang domain <a href="https://cupient.tech">but visit my website yeahhh</a></p>
-    <p> baho tae denzyl</p>
-    <p>CECIL MA KLARO BA NI NIMO CECIL MA KLARO BA NI NIMO CECIL MA KLARO BA NI NIMOCECIL MA KLARO BA NI NIMOCECIL MA KLARO BA NI NIMOCECIL MA KLARO BA NI NIMO CECIL MA KLARO BA NI NIMOV CECIL MA KLARO BA NI NIMOCECIL MA KLARO BA NI NIMO CECIL MA KLARO BA NI NIMOCECIL MA KLARO BA NI NIMO</p>
-  </body>
 
+    <h2>Welcome to Our Student Page</h2>
+    <p>
+      Hello! We are the students of Caraga State University, taking Bachelor of Science in Information Technology.
+    </p>
+    
+    <p>
+      This page contains information about our courses,
+      class schedules, and a feedback form.
+    </p>
+
+    <h2>Three of Our Subjects and Schedule</h2>
+
+    <table border="1">
+      <tr>
+        <th>Subject</th>
+        <th>Schedule</th>
+        <th>Score</th>
+      </tr>
+      <tr>
+        <td>ITE-12</td>
+        <td>Monday, 3:00 PM - 4:30 PM</td>
+        <td>1</td>
+      </tr>
+      <tr>
+        <td>ITE-11</td>
+        <td>Tuesday, 10:00 AM</td>
+        <td>1</td>
+      </tr>
+      <tr>
+        <td>ITE-10</td>
+        <td>Wednesday, 1:00 PM</td>
+        <td>1</td>
+      </tr>
+    </table>
+
+    <h2>Feedback Form</h2>
+
+    <form action="/submit" method="post">
+      <label for="name">Full Name:</label>
+      <input type="text" id="name" name="fullname" required>
+      <br><br>
+
+      <label for="email">Email:</label>
+      <input type="email" id="email" name="email" required>
+      <br><br>
+
+      <label for="feedback">Feedback:</label><br>
+      <textarea id="feedback" name="feedback" rows="4" cols="40" required></textarea>
+      <br><br>
+
+      <button type="submit">Submit</button>
+    </form>
+  </body>
 </html>
