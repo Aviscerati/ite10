@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ite10.cupient.tech/sitemap.xml
