@@ -3,66 +3,108 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
     <title>Student Profile</title>
   </head>
 
   <body>
+    <header>
     <h1>STUDENT PROFILE</h1>
 
-    <img src = "Profilee.png" alt = "Profile Picture of Ramos" width="400" height="600">
-    
+    <nav>
+      <a href="#about">About Us</a>
+      <a href="#schedule">Schedule</a>
+      <a href="#feedback">Feedback</a>
+    </nav>
+    </header>
+
+    <main>
     <h2>Welcome to Our Student Page</h2>
     <p>
-      Hello! We are the students of Caraga State University, taking Bachelor of Science in Information Technology.
-    </p>
-    
-    <p>
+      Hello! We are the students of Caraga State University, 
+      taking Bachelor of Science in Information Technology. <br>
       This page contains information about our courses,
       class schedules, and a feedback form.
     </p>
 
-    <h2>Three of Our Subjects and Schedule</h2>
+    <section id="about">
+      <h2>About Us</h2>
+      <p>
+      We are dedicated students passionate about technology and innovation. <br>
+      Our goal is to excel academically while pursuing our individual dreams and aspirations in life. 
+      </p>
 
-    <table border="1">
-      <tr>
-        <th>Subject</th>
-        <th>Schedule</th>
-        <th>Score</th>
-      </tr>
-      <tr>
-        <td>ITE-12</td>
-        <td>Monday, 3:00 PM - 4:30 PM</td>
-        <td>1</td>
-      </tr>
-      <tr>
-        <td>ITE-11</td>
-        <td>Tuesday, 10:00 AM</td>
-        <td>1</td>
-      </tr>
-      <tr>
-        <td>ITE-10</td>
-        <td>Wednesday, 1:00 PM</td>
-        <td>1</td>
-      </tr>
-    </table>
+      <img src="VISMANOS.jpg"  width="300" height="300" alt="Vismanos Profile Picture"> 
+        <p>
+          input ur description here bro. 
+        </p>
+      
+    <img src="RAMOS.jpg" width="350" height="300" alt="Portrait of Cecil C. Ramos">
+        <p>
+          Cecil C. Ramos, a self-taught digital artist and pursuing a side quest of becoming a game developer.
+        </p>
+    </section>
 
-    <h2>Feedback Form</h2>
+    <section id="schedule">
+      <h2>Class Schedule</h2>
+      <p>Three of Our Subjects and Schedule</p>
 
-    <form action="/submit" method="post">
-      <label for="name">Full Name:</label>
-      <input type="text" id="name" name="fullname" required>
-      <br><br>
+      <table border="1"> 
+        <tr>
+          <th>Subject</th>
+          <th>Schedule</th>
+        </tr>
+        <tr>
+          <td>ITE-12</td>
+          <td>
+            Monday and Wednesday, 5:00 PM - 6:00 PM<br>
+            Tuesday and Thursday, 3:00 PM - 4:30 PM
+          </td>
+        </tr>
+        <tr>
+          <td>ITE-11</td>
+          <td>
+            Monday and Wednesday, 6:00 PM - 7:30 PM<br>
+            Friday, 8:00 AM - 10:00 AM
+          </td>
+        </tr>
+        <tr>
+          <td>ITE-10</td>
+          <td>
+            Tuesday and Thursday, 8:00 AM - 9:00 AM<br>
+            Tuesday and Thursday, 10:30 AM - 12:00 PM
+          </td>
+        </tr>
+      </table>
+      </section>
 
-      <label for="email">Email:</label>
-      <input type="email" id="email" name="email" required>
-      <br><br>
 
-      <label for="feedback">Feedback:</label><br>
-      <textarea id="feedback" name="feedback" rows="4" cols="40" required></textarea>
-      <br><br>
+    <section id="feedback">
+      <h2>Feedback Form</h2> 
+      <form action="/submit" method="post">
+        <label for="name">Full Name:</label>
+        <input type="text" id="name" name="fullname" required>
+        <br><br>
 
-      <button type="submit">Submit</button>
-    </form>
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" required>
+        <br><br>
+
+        <label for="message">Feedback:</label><br>
+        <textarea id="message" name="feedback" rows="4" cols="40" required></textarea>
+        <br><br>
+
+        <button type="submit">Submit</button>
+      </form>
+    </section>
+
+    </main>
+
+    <footer>
+      <p>&copy; 2026 Student Profile. Created by Cecil and April</p>
+    </footer>
   </body>
 </html>
