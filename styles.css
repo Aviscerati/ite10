@@ -15,6 +15,8 @@
   --line: var(--border-w) solid var(--ink);
   --pad: clamp(0.75rem, 2.5vw, 1.5rem);
   --nav: 3.5rem;
+  --h2-size: clamp(3rem, 13vw, 11rem); /* one size for every section heading */
+  --portrait: 32rem;                   /* max width of each portrait */
   --focus-color: var(--ink);
   --big: Anton, Impact, Haettenschweiler, "Arial Narrow Bold", "Helvetica Neue", Arial, sans-serif;
   --raw: "Courier New", Courier, monospace;
@@ -114,10 +116,11 @@ section > h2 {
   overflow-wrap: anywhere;
 }
 
-h1 {
-  padding: calc(var(--nav) + clamp(3rem, 12vw, 6rem)) var(--pad) var(--pad);
-  font-size: min(22vw, 32svh);
-}
+/* Title is as big as fits: limited by width, or by what's left of the screen
+   height after the nav, paddings and the intro paragraph (about 11rem). */
+h1 { font-size: max(4rem, min(22vw, calc((100svh - var(--nav) - 4 * var(--pad) - 11rem) / 1.84))); }
+
+section > h2 { font-size: var(--h2-size); }
 
 nav {
   position: fixed;
@@ -134,7 +137,7 @@ nav a {
   padding: 0 var(--pad);
   border-right: var(--line);
   color: var(--paper);
-  font-size: clamp(0.95rem, 0.75rem + 1vw, 1.15rem);
+  font-size: clamp(1.05rem, 0.8rem + 1vw, 1.35rem);
 }
 
 nav a:last-child { border-right: 0; }
@@ -173,21 +176,21 @@ section > p,
 figcaption,
 caption {
   margin: 0;
-  font-size: clamp(1.1rem, 2vw, 1.5rem);
+  font-size: clamp(1.15rem, 2.2vw, 1.6rem);
   line-height: 1.4;
 }
 
 section > p,
 figcaption { max-width: 60ch; }
 
-.intro,
+.hero,
 #feedback { background: var(--stone); }
 
-.intro > h2 { font-size: min(19vw, 22svh); }
+.hero { padding-top: calc(var(--nav) + clamp(3rem, 12vw, 6rem)); }
 
-.intro > p {
+.hero > p {
   max-width: 56ch;
-  font-size: clamp(1.1rem, 2.2vw, 1.75rem);
+  font-size: clamp(1.15rem, 2.2vw, 1.75rem);
 }
 
 #about {
@@ -196,8 +199,6 @@ figcaption { max-width: 60ch; }
   align-content: start;
 }
 
-#about > h2 { font-size: min(21vw, 30svh); }
-
 #about > h2,
 #about > p { grid-column: 1 / -1; }
 
@@ -205,11 +206,21 @@ figcaption { max-width: 60ch; }
   margin: 0;
   display: grid;
   gap: var(--pad);
+  align-content: start;
 }
 
+/* Portrait size follows the screen height, so About fills its screen.
+   Never smaller than 14rem, never larger than --portrait. */
 .member img {
   display: block;
-  width: min(calc(100% - var(--shadow-offset)), 20rem);
+  width: min(
+    calc(100% - var(--shadow-offset)),
+    clamp(
+      14rem,
+      calc(100svh - var(--nav) - var(--h2-size) * 0.92 - var(--pad) * 4 - var(--shadow-offset) - 6.5rem),
+      var(--portrait)
+    )
+  );
   aspect-ratio: 1;
   height: auto;
   object-fit: cover;
@@ -218,11 +229,10 @@ figcaption { max-width: 60ch; }
   box-shadow: var(--shadow-offset) var(--shadow-offset) 0 var(--ink);
 }
 
-#schedule > h2 { font-size: min(13vw, 20svh); }
+.member figcaption { max-width: 38ch; }
 
 table {
   width: 100%;
-  margin-top: auto;
   border: var(--line);
   border-collapse: collapse;
 }
@@ -244,19 +254,17 @@ thead th {
 }
 
 tbody th {
-  font-size: clamp(1.75rem, min(6vw, 7.5svh), 4.5rem);
+  font-size: clamp(1.75rem, min(8vw, 11svh), 7rem);
   line-height: 1;
 }
 
-tbody td { font: 400 clamp(1rem, 2vw, 1.5rem)/1.3 var(--raw); }
+tbody td { font: 400 clamp(1.05rem, 2.1vw, 1.6rem)/1.3 var(--raw); }
 
 .schedule-list {
   margin: 0;
   padding: 0;
   list-style: none;
 }
-
-#feedback > h2 { font-size: min(14vw, 22svh); }
 
 .form-status {
   display: none;
@@ -273,13 +281,12 @@ tbody td { font: 400 clamp(1rem, 2vw, 1.5rem)/1.3 var(--raw); }
 
 form {
   display: grid;
-  gap: clamp(0.65rem, min(0.5rem + 1.25vw, 1.4svh), 1rem) var(--pad);
+  gap: clamp(0.85rem, min(0.5rem + 1.25vw, 2svh), 1.25rem) var(--pad);
   align-items: start;
-  margin-top: auto;
 }
 
 label,
-button { font-size: clamp(1.5rem, 3vw, 2.25rem); }
+button { font-size: clamp(1.5rem, 3vw, 2.5rem); }
 
 label {
   padding-top: 0.15rem;
@@ -295,8 +302,8 @@ button {
 
 input, textarea {
   width: 100%;
-  padding: 0.75rem 0.9rem;
-  font: 400 clamp(1rem, 2vw, 1.4rem)/1.3 var(--raw);
+  padding: clamp(0.75rem, 1.6vw, 1.1rem) 1rem;
+  font: 400 clamp(1rem, 2vw, 1.5rem)/1.3 var(--raw);
 }
 
 textarea { resize: vertical; }
@@ -310,7 +317,7 @@ textarea:focus-visible {
 
 button {
   justify-self: start;
-  padding: 0.8rem 2rem;
+  padding: clamp(0.8rem, 1.6vw, 1.1rem) 2.5rem;
   line-height: 1;
   cursor: pointer;
 }
@@ -324,27 +331,49 @@ footer p {
 }
 
 @media (min-width: 40rem) {
-  h1 {
-    min-height: 100svh;
-    display: grid;
-    align-content: end;
-    padding-top: calc(var(--nav) + var(--pad));
-  }
-
+  /* Every section is one screen tall and starts at the same offset from the top.
+     The hero is the one exception: it keeps its content at the bottom. */
   section {
     min-height: calc(100svh - var(--nav));
     padding-bottom: var(--pad);
   }
 
-  .intro { justify-content: flex-end; }
-
-  .member {
-    grid-template-columns: auto 1fr;
-    align-items: end;
+  .hero {
+    min-height: 100svh;
+    justify-content: flex-end;
+    padding-top: calc(var(--nav) + var(--pad));
   }
 
-  .member img { width: clamp(11rem, min(22vw, 32svh), 20rem); }
+  /* The main content grows to use the leftover height (with a cap on tall screens). */
+  #schedule table {
+    flex: 1 1 auto;
+    max-height: 44rem;
+  }
 
-  form { grid-template-columns: minmax(10rem, 22vw) 1fr; }
+  #feedback form {
+    flex: 1 1 auto;
+    max-height: 42rem;
+    grid-template-columns: minmax(10rem, 22vw) 1fr;
+    grid-template-rows: auto auto minmax(8rem, 1fr) auto;
+  }
+
+  textarea { align-self: stretch; }
+  label { padding-top: 0.9rem; }
   button { grid-column: 2; }
+}
+
+/* Wide screens: the About heading and its text share a row. */
+@media (min-width: 64rem) {
+  #about { grid-template-columns: repeat(2, 1fr); }
+
+  #about > h2 {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  #about > p {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: end;
+  }
 }
