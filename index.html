@@ -62,7 +62,7 @@
             "@type": "Person",
             "@id": "https://ite10.cupient.tech/#cecil",
             "name": "Cecil C. Ramos",
-            "image": "https://ite10.cupient.tech/RAMOS.jpg",
+            "image": "https://ite10.cupient.tech/images/ramos-700.webp",
             "affiliation": {
               "@type": "CollegeOrUniversity",
               "name": "Caraga State University"
@@ -74,7 +74,7 @@
             "name": "April Anderson P. Vismanos",
             "alternateName": ["April Vismanos"],
             "url": "https://cupient.tech/",
-            "image": "https://ite10.cupient.tech/VISMANOS.jpg",
+            "image": "https://ite10.cupient.tech/images/vismanos-512.webp",
             "affiliation": {
               "@type": "CollegeOrUniversity",
               "name": "Caraga State University"
@@ -127,7 +127,7 @@
               sizes="(min-width: 64rem) 32rem, min(32rem, calc(100vw - 2rem))"
             >
             <img
-              src="VISMANOS.jpg"
+              src="images/vismanos-512.webp"
               width="512"
               height="512"
               alt="Portrait of April Vismanos"
@@ -153,7 +153,7 @@
               sizes="(min-width: 64rem) 32rem, min(32rem, calc(100vw - 2rem))"
             >
             <img
-              src="RAMOS.jpg"
+              src="images/ramos-700.webp"
               width="700"
               height="611"
               alt="Portrait of Cecil C. Ramos"
@@ -218,7 +218,12 @@
         <p id="feedback-error" class="form-status" role="alert">
           Please enter your full name, a valid email address, and your feedback message.
         </p>
-        <form action="/submit" method="post">
+        <form action="https://script.google.com/macros/s/AKfycbxI-BrHmQQE9pi0rC9x0uKsApUevcZEGtJ_ln-CS3Rz0jqFvvcUxIG4qnWBmQNbCvmhVg/exec" method="post">
+          <div class="honeypot" aria-hidden="true">
+            <label for="website">Website (leave empty):</label>
+            <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+          </div>
+
           <label for="name">Full Name:</label>
           <input type="text" id="name" name="fullname" autocomplete="name" required>
 
@@ -236,5 +241,6 @@
     <footer>
       <p>&copy; 2026 Student Profile. Created by Cecil and April</p>
     </footer>
+    <script src="script.js" defer></script>
   </body>
 </html>

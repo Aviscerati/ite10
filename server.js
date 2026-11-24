@@ -12,14 +12,14 @@ const HOST = '0.0.0.0';
 const CSP_HEADER = [
   "default-src 'none'",
   "base-uri 'self'",
-  "form-action 'self'",
+  "form-action 'self' https://script.google.com",
   "frame-ancestors 'none'",
   "object-src 'none'",
   "img-src 'self'",
   "font-src 'self'",
   "style-src 'self' 'sha256-x61HVUs0gBCLWKuxnYA80kNqPHkJbb80N9d+5N+m/lE='",
   "script-src 'self' https://static.cloudflareinsights.com",
-  "connect-src 'self' https://cloudflareinsights.com"
+  "connect-src 'self' https://cloudflareinsights.com https://script.google.com https://script.googleusercontent.com"
 ].join('; ');
 
 app.disable('x-powered-by');
