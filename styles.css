@@ -15,8 +15,8 @@
   --line: var(--border-w) solid var(--ink);
   --pad: clamp(0.75rem, 2.5vw, 1.5rem);
   --nav: 3.5rem;
-  --h2-size: clamp(3rem, 13vw, 11rem); /* one size for every section heading */
-  --portrait: 32rem;                   /* max width of each portrait */
+  --h2-size: clamp(3rem, 13vw, 11rem);
+  --portrait: 32rem;
   --focus-color: var(--ink);
   --big: Anton, Impact, Haettenschweiler, "Arial Narrow Bold", "Helvetica Neue", Arial, sans-serif;
   --raw: "Courier New", Courier, monospace;
@@ -116,8 +116,6 @@ section > h2 {
   overflow-wrap: anywhere;
 }
 
-/* Title is as big as fits: limited by width, or by what's left of the screen
-   height after the nav, paddings and the intro paragraph (about 11rem). */
 h1 { font-size: max(4rem, min(22vw, calc((100svh - var(--nav) - 4 * var(--pad) - 11rem) / 1.84))); }
 
 section > h2 { font-size: var(--h2-size); }
@@ -209,8 +207,6 @@ figcaption { max-width: 60ch; }
   align-content: start;
 }
 
-/* Portrait size follows the screen height, so About fills its screen.
-   Never smaller than 14rem, never larger than --portrait. */
 .member img {
   display: block;
   width: min(
@@ -331,8 +327,6 @@ footer p {
 }
 
 @media (min-width: 40rem) {
-  /* Every section is one screen tall and starts at the same offset from the top.
-     The hero is the one exception: it keeps its content at the bottom. */
   section {
     min-height: calc(100svh - var(--nav));
     padding-bottom: var(--pad);
@@ -344,7 +338,6 @@ footer p {
     padding-top: calc(var(--nav) + var(--pad));
   }
 
-  /* The main content grows to use the leftover height (with a cap on tall screens). */
   #schedule table {
     flex: 1 1 auto;
     max-height: 44rem;
