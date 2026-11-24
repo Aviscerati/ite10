@@ -13,7 +13,6 @@ const CSP_HEADER = [
   "default-src 'none'",
   "base-uri 'self'",
   "form-action 'self' https://script.google.com",
-  "frame-ancestors 'none'",
   "object-src 'none'",
   "img-src 'self'",
   "font-src 'self'",
@@ -32,7 +31,6 @@ app.use((req, res, next) => {
     'Permissions-Policy',
     'accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()'
   );
-  res.setHeader('X-Frame-Options', 'DENY');
   next();
 });
 
@@ -67,7 +65,7 @@ app.use(
   express.static(__dirname, {
     setHeaders(res, filePath) {
       const normalized = filePath.replace(/\\/g, '/');
-      if (normalized.endsWith('.html')) {
+      if (normalized.endsWith('.html') || normalized.endsWith('.css') || normalized.endsWith('.js')) {
         res.setHeader('Cache-Control', 'public, max-age=0, must-revalidate');
       } else if (normalized.includes('/fonts/') || normalized.includes('/images/')) {
         res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
